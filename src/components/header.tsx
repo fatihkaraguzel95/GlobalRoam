@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./logo";
+import { Button } from "./ui/button";
 
 export function Header() {
   return (
@@ -11,6 +12,11 @@ export function Header() {
             Global Roam
           </span>
         </Link>
+        <nav>
+          <Button asChild variant="ghost">
+            <Link href="/contact">Contact</Link>
+          </Button>
+        </nav>
       </div>
     </header>
   );

@@ -1,5 +1,10 @@
 import type { Country, City, Place } from '@/types';
-
+import kizManas from '@/image/kizmanas.jpg';
+import gulbahar from '@/image/gulbahar.jpg';
+import konak from '@/image/konak.jpg';
+import kundur from '@/image/kundur.jpg';
+import renkliCafe from '@/image/renklicafe.jpeg';
+import trabzonKale from '@/image/trabzonkale.jpg';
 const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '');
 
 const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' | 'placesToEat'> & { placesToVisit: (Omit<Place, 'id' | 'city'> & { city?: any })[], placesToEat: (Omit<Place, 'id' | 'city'> & { city?: any })[] })[] }[] = [
@@ -17,11 +22,7 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             type: 'Historic Square',
             price: 'Free',
             notes: 'A historic square with the iconic Braunschweiger Löwe statue and surrounding historical buildings.',
-            images: [
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-            ],
+            images: [kizManas,kizManas,kizManas],
             dataAiHints: ['historic square', 'braunschweig lion', 'castle square'],
           },
           {
