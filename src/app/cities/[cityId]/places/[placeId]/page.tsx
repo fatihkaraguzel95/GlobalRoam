@@ -11,6 +11,13 @@ import { StarRating } from '@/components/star-rating';
 import { DollarSign, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 export default function PlaceDetailsPage() {
   const params = useParams();
@@ -57,14 +64,30 @@ export default function PlaceDetailsPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
         <div className="md:col-span-3">
-          <Image
-            src={place.image}
-            alt={`Photo of ${place.name}`}
-            width={1200}
-            height={800}
-            className="w-full h-auto rounded-lg shadow-lg object-cover"
-            data-ai-hint={place.dataAiHint}
-          />
+          <Carousel className="w-full">
+            <CarouselContent>
+              {place.images.map((image, index) => (
+                <CarouselItem key={index}>
+                  <div className="p-1">
+                    <Card className="overflow-hidden">
+                      <CardContent className="flex aspect-[3/2] items-center justify-center p-0">
+                         <Image
+                            src={image}
+                            alt={`Photo of ${place.name} ${index + 1}`}
+                            width={1200}
+                            height={800}
+                            className="w-full h-full object-cover"
+                            data-ai-hint={place.dataAiHints[index]}
+                          />
+                      </CardContent>
+                    </Card>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious />
+            <CarouselNext />
+          </Carousel>
         </div>
         <div className="md:col-span-2">
           <Card>

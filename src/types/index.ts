@@ -5,8 +5,8 @@ export interface Place {
   price: '$' | '$$' | '$$$' | 'Free';
   rating?: number; // 1-5 stars, optional (for restaurants)
   notes?: string;
-  image: string;
-  dataAiHint: string;
+  images: string[];
+  dataAiHints: string[];
   city: {
     id: string;
     name: string;

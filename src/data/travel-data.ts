@@ -2,7 +2,7 @@ import type { Country, City, Place } from '@/types';
 
 const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '');
 
-const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' | 'placesToEat'> & { placesToVisit: Omit<Place, 'id' | 'city'>[], placesToEat: Omit<Place, 'id' | 'city'>[] })[] }[] = [
+const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' | 'placesToEat'> & { placesToVisit: Omit<Place, 'id' | 'city' | 'images' | 'dataAiHints'>[], placesToEat: Omit<Place, 'id' | 'city' | 'images' | 'dataAiHints'>[] })[] }[] = [
   {
     id: 'germany',
     name: 'Germany',
@@ -11,35 +11,8 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
         id: 'braunschweig',
         name: 'Braunschweig',
         country: 'Germany',
-        placesToVisit: [
-          {
-            name: 'Burgplatz Braunschweig',
-            type: 'Historic Square',
-            price: 'Free',
-            notes: 'A historic square with the Dankwarderode Castle and St. Blasius Cathedral.',
-            image: 'https://placehold.co/600x400.png',
-            dataAiHint: 'braunschweig castle',
-          },
-          {
-            name: 'Herzog Anton Ulrich Museum',
-            type: 'Art Museum',
-            price: '$$',
-            notes: "One of Germany's oldest museums, known for its extensive collection of European masters.",
-            image: 'https://placehold.co/600x400.png',
-            dataAiHint: 'art museum',
-          },
-        ],
-        placesToEat: [
-          {
-            name: 'Mutter Habenicht',
-            type: 'Traditional German',
-            price: '$$',
-            rating: 4,
-            notes: 'Serves hearty, traditional German cuisine in a rustic setting.',
-            image: 'https://placehold.co/600x400.png',
-            dataAiHint: 'german food',
-          },
-        ],
+        placesToVisit: [],
+        placesToEat: [],
       },
     ],
   },
@@ -57,16 +30,12 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             type: 'Historic Monastery',
             price: '$$',
             notes: 'A spectacular rock-hewn monastery perched dramatically on the narrow ledge of a steep cliff.',
-            image: 'https://placehold.co/600x400.png',
-            dataAiHint: 'sumela monastery',
           },
           {
             name: 'Uzungöl',
             type: 'Natural Lake',
             price: 'Free',
             notes: 'A beautiful lake surrounded by mountains, offering stunning views and outdoor activities.',
-            image: 'https://placehold.co/600x400.png',
-            dataAiHint: 'mountain lake',
           },
         ],
         placesToEat: [
@@ -76,8 +45,6 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             price: '$$',
             rating: 5,
             notes: 'Famous for its delicious Akçaabat meatballs, a regional specialty.',
-            image: 'https://placehold.co/600x400.png',
-            dataAiHint: 'turkish meatballs',
           },
         ],
       },
@@ -97,24 +64,18 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             type: 'Art Museum',
             price: '$$',
             notes: 'Home to masterpieces by Rembrandt, Vermeer, and other Dutch masters.',
-            image: 'https://placehold.co/600x400.png',
-            dataAiHint: 'rijksmuseum building',
           },
           {
             name: 'Anne Frank House',
             type: 'Historical Museum',
             price: '$$',
             notes: 'The house where Anne Frank wrote her famous diary while in hiding. Book tickets months in advance.',
-            image: 'https://placehold.co/600x400.png',
-            dataAiHint: 'historic house',
           },
           {
             name: 'Canal Cruise',
             type: 'Tour',
             price: '$$',
-            notes: 'Explore the city\'s iconic canals and historic architecture from the water.',
-            image: 'https://placehold.co/600x400.png',
-            dataAiHint: 'amsterdam canal',
+            notes: "Explore the city's iconic canals and historic architecture from the water.",
           },
         ], 
         placesToEat: [
@@ -124,8 +85,6 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             price: '$$',
             rating: 4,
             notes: 'Cozy restaurant serving classic Dutch dishes like Hutspot and Stamppot.',
-            image: 'https://placehold.co/600x400.png',
-            dataAiHint: 'dutch food',
           },
           {
             name: 'Albert Cuyp Market',
@@ -133,14 +92,29 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             price: '$',
             rating: 5,
             notes: 'Try a fresh, warm Stroopwafel from a street vendor in this bustling market.',
-            image: 'https://placehold.co/600x400.png',
-            dataAiHint: 'stroopwafel food',
           },
         ] 
       },
     ],
   },
 ];
+
+const addImageData = <T extends { name: string }>(place: T): T & { images: string[], dataAiHints: string[] } => {
+  const hints = place.name.toLowerCase().split(' ').slice(0, 2);
+  return {
+    ...place,
+    images: [
+      'https://placehold.co/1200x800.png',
+      'https://placehold.co/1200x800.png',
+      'https://placehold.co/1200x800.png',
+    ],
+    dataAiHints: [
+      hints.join(' '),
+      hints.reverse().join(' '),
+      hints[0],
+    ]
+  }
+}
 
 export const travelData: Country[] = rawData.map(country => ({
   ...country,
@@ -149,12 +123,12 @@ export const travelData: Country[] = rawData.map(country => ({
     return {
       ...city,
       placesToVisit: city.placesToVisit.map(place => ({
-        ...place,
+        ...addImageData(place),
         id: slugify(place.name),
         city: cityBase,
       })),
       placesToEat: city.placesToEat.map(place => ({
-        ...place,
+        ...addImageData(place),
         id: slugify(place.name),
         city: cityBase,
       })),

@@ -28,12 +28,12 @@ export function LocationCard({ place }: LocationCardProps) {
       <Card className="overflow-hidden h-full flex flex-col group transition-all duration-300 hover:shadow-xl hover:-translate-y-1 w-full">
         <CardHeader className="p-0 relative">
           <Image
-            src={place.image}
+            src={place.images[0]}
             alt={`Photo of ${place.name}`}
             width={600}
             height={400}
             className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
-            data-ai-hint={place.dataAiHint}
+            data-ai-hint={place.dataAiHints[0]}
           />
         </CardHeader>
         <CardContent className="p-4 flex-grow">
