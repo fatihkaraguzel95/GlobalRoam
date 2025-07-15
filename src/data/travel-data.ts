@@ -122,12 +122,14 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
 
 const addImageData = <T extends { name: string }>(place: T): T & { images: string[], dataAiHints: string[] } => {
   const hints = place.name.toLowerCase().split(' ').slice(0, 2);
+  // Generate unique placeholder URLs to ensure different images are fetched.
+  const nameSlug = slugify(place.name);
   return {
     ...place,
     images: [
-      'https://placehold.co/1200x800.png',
-      'https://placehold.co/1200x800.png',
-      'https://placehold.co/1200x800.png',
+      `https://placehold.co/1200x800.png?text=${nameSlug}-1`,
+      `https://placehold.co/1200x800.png?text=${nameSlug}-2`,
+      `https://placehold.co/1200x800.png?text=${nameSlug}-3`,
     ],
     dataAiHints: [
       hints.join(' '),
