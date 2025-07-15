@@ -1,6 +1,8 @@
-import type { Country } from '@/types';
+import type { Country, City, Place } from '@/types';
 
-export const travelData: Country[] = [
+const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '');
+
+const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' | 'placesToEat'> & { placesToVisit: Omit<Place, 'id' | 'city'>[], placesToEat: Omit<Place, 'id' | 'city'>[] })[] }[] = [
   {
     id: 'germany',
     name: 'Germany',
@@ -117,6 +119,27 @@ export const travelData: Country[] = [
   },
 ];
 
+export const travelData: Country[] = rawData.map(country => ({
+  ...country,
+  cities: country.cities.map(city => {
+    const cityBase = { id: city.id, name: city.name, country: city.country };
+    return {
+      ...city,
+      placesToVisit: city.placesToVisit.map(place => ({
+        ...place,
+        id: slugify(place.name),
+        city: cityBase,
+      })),
+      placesToEat: city.placesToEat.map(place => ({
+        ...place,
+        id: slugify(place.name),
+        city: cityBase,
+      })),
+    }
+  })
+}));
+
+
 export const getCountry = (id: string) => travelData.find(c => c.id === id);
 export const getCity = (id: string) => {
   for (const country of travelData) {
@@ -125,3 +148,13 @@ export const getCity = (id: string) => {
   }
   return undefined;
 };
+
+export const getPlaceById = (id: string) => {
+  for (const country of travelData) {
+    for (const city of country.cities) {
+      const place = [...city.placesToVisit, ...city.placesToEat].find(p => p.id === id);
+      if (place) return place;
+    }
+  }
+  return undefined;
+}

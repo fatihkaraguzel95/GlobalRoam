@@ -1,4 +1,5 @@
 export interface Place {
+  id: string;
   name: string;
   type: string;
   price: '$' | '$$' | '$$$' | 'Free';
@@ -6,6 +7,11 @@ export interface Place {
   notes?: string;
   image: string;
   dataAiHint: string;
+  city: {
+    id: string;
+    name: string;
+    country: string;
+  }
 }
 
 export interface City {
