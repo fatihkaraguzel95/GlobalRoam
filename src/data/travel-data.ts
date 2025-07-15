@@ -117,6 +117,17 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
       },
     ],
   },
+  {
+    id: 'netherlands',
+    name: 'Netherlands',
+    cities: [
+      { id: 'amsterdam', name: 'Amsterdam', country: 'Netherlands', placesToVisit: [], placesToEat: [] },
+      { id: 'rotterdam', name: 'Rotterdam', country: 'Netherlands', placesToVisit: [], placesToEat: [] },
+      { id: 'the-hague', name: 'The Hague', country: 'Netherlands', placesToVisit: [], placesToEat: [] },
+      { id: 'utrecht', name: 'Utrecht', country: 'Netherlands', placesToVisit: [], placesToEat: [] },
+      { id: 'eindhoven', name: 'Eindhoven', country: 'Netherlands', placesToVisit: [], placesToEat: [] },
+    ],
+  },
 ];
 
 export const travelData: Country[] = rawData.map(country => ({
