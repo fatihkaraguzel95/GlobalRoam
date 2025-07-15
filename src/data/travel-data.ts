@@ -11,8 +11,29 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
         id: 'braunschweig',
         name: 'Braunschweig',
         country: 'Germany',
-        placesToVisit: [],
-        placesToEat: [],
+        placesToVisit: [
+          {
+            name: 'Burgplatz Braunschweig',
+            type: 'Historic Square',
+            price: 'Free',
+            notes: 'A historic square with the iconic Braunschweiger Löwe statue and surrounding historical buildings.',
+          },
+          {
+            name: 'Herzog Anton Ulrich Museum',
+            type: 'Art Museum',
+            price: '$$',
+            notes: 'One of Germany\'s oldest museums, housing a significant collection of European art.',
+          },
+        ],
+        placesToEat: [
+           {
+            name: 'Mutter-Habenicht',
+            type: 'German Cuisine',
+            price: '$$',
+            rating: 4,
+            notes: 'Traditional German pub food in a historic, cozy setting.',
+          },
+        ],
       },
     ],
   },
@@ -111,7 +132,7 @@ const addImageData = <T extends { name: string }>(place: T): T & { images: strin
     dataAiHints: [
       hints.join(' '),
       hints.reverse().join(' '),
-      hints[0],
+      hints[0] || 'place',
     ]
   }
 }
