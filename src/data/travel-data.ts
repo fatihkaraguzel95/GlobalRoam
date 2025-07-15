@@ -2,7 +2,7 @@ import type { Country, City, Place } from '@/types';
 
 const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '');
 
-const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' | 'placesToEat'> & { placesToVisit: Omit<Place, 'id' | 'city' | 'images' | 'dataAiHints'>[], placesToEat: Omit<Place, 'id' | 'city' | 'images' | 'dataAiHints'>[] })[] }[] = [
+const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' | 'placesToEat'> & { placesToVisit: (Omit<Place, 'id' | 'city'> & { city?: any })[], placesToEat: (Omit<Place, 'id' | 'city'> & { city?: any })[] })[] }[] = [
   {
     id: 'germany',
     name: 'Germany',
@@ -17,12 +17,24 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             type: 'Historic Square',
             price: 'Free',
             notes: 'A historic square with the iconic Braunschweiger Löwe statue and surrounding historical buildings.',
+            images: [
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+            ],
+            dataAiHints: ['historic square', 'braunschweig lion', 'castle square'],
           },
           {
             name: 'Herzog Anton Ulrich Museum',
             type: 'Art Museum',
             price: '$$',
             notes: 'One of Germany\'s oldest museums, housing a significant collection of European art.',
+            images: [
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+            ],
+            dataAiHints: ['art museum', 'european art', 'gallery interior'],
           },
         ],
         placesToEat: [
@@ -32,6 +44,12 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             price: '$$',
             rating: 4,
             notes: 'Traditional German pub food in a historic, cozy setting.',
+            images: [
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+            ],
+            dataAiHints: ['german food', 'cozy restaurant', 'pub interior'],
           },
         ],
       },
@@ -51,12 +69,24 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             type: 'Historic Monastery',
             price: '$$',
             notes: 'A spectacular rock-hewn monastery perched dramatically on the narrow ledge of a steep cliff.',
+            images: [
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+            ],
+            dataAiHints: ['sumela monastery', 'cliff monastery', 'historic building'],
           },
           {
             name: 'Uzungöl',
             type: 'Natural Lake',
             price: 'Free',
             notes: 'A beautiful lake surrounded by mountains, offering stunning views and outdoor activities.',
+            images: [
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+            ],
+            dataAiHints: ['uzungol lake', 'mountain landscape', 'serene nature'],
           },
         ],
         placesToEat: [
@@ -66,6 +96,12 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             price: '$$',
             rating: 5,
             notes: 'Famous for its delicious Akçaabat meatballs, a regional specialty.',
+            images: [
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+            ],
+            dataAiHints: ['turkish meatballs', 'local cuisine', 'restaurant food'],
           },
         ],
       },
@@ -85,18 +121,36 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             type: 'Art Museum',
             price: '$$',
             notes: 'Home to masterpieces by Rembrandt, Vermeer, and other Dutch masters.',
+            images: [
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+            ],
+            dataAiHints: ['rijksmuseum exterior', 'art gallery', 'dutch masters'],
           },
           {
             name: 'Anne Frank House',
             type: 'Historical Museum',
             price: '$$',
             notes: 'The house where Anne Frank wrote her famous diary while in hiding. Book tickets months in advance.',
+            images: [
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+            ],
+            dataAiHints: ['anne frank', 'historic house', 'amsterdam canal'],
           },
           {
             name: 'Canal Cruise',
             type: 'Tour',
             price: '$$',
             notes: "Explore the city's iconic canals and historic architecture from the water.",
+            images: [
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+            ],
+            dataAiHints: ['amsterdam canal', 'boat tour', 'city architecture'],
           },
         ], 
         placesToEat: [
@@ -106,6 +160,12 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             price: '$$',
             rating: 4,
             notes: 'Cozy restaurant serving classic Dutch dishes like Hutspot and Stamppot.',
+            images: [
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+            ],
+            dataAiHints: ['dutch food', 'cozy restaurant', 'traditional dish'],
           },
           {
             name: 'Albert Cuyp Market',
@@ -113,31 +173,18 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             price: '$',
             rating: 5,
             notes: 'Try a fresh, warm Stroopwafel from a street vendor in this bustling market.',
+            images: [
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+              'https://placehold.co/1200x800.png',
+            ],
+            dataAiHints: ['stroopwafel food', 'street market', 'amsterdam food'],
           },
         ] 
       },
     ],
   },
 ];
-
-const addImageData = <T extends { name: string }>(place: T): T & { images: string[], dataAiHints: string[] } => {
-  const hints = place.name.toLowerCase().split(' ').slice(0, 2);
-  // Generate unique placeholder URLs to ensure different images are fetched.
-  const nameSlug = slugify(place.name);
-  return {
-    ...place,
-    images: [
-      `https://placehold.co/1200x800.png?text=${nameSlug}-1`,
-      `https://placehold.co/1200x800.png?text=${nameSlug}-2`,
-      `https://placehold.co/1200x800.png?text=${nameSlug}-3`,
-    ],
-    dataAiHints: [
-      hints.join(' '),
-      hints.reverse().join(' '),
-      hints[0] || 'place',
-    ]
-  }
-}
 
 export const travelData: Country[] = rawData.map(country => ({
   ...country,
@@ -146,12 +193,12 @@ export const travelData: Country[] = rawData.map(country => ({
     return {
       ...city,
       placesToVisit: city.placesToVisit.map(place => ({
-        ...addImageData(place),
+        ...place,
         id: slugify(place.name),
         city: cityBase,
       })),
       placesToEat: city.placesToEat.map(place => ({
-        ...addImageData(place),
+        ...place,
         id: slugify(place.name),
         city: cityBase,
       })),
