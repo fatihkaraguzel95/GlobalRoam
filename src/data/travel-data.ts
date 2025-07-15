@@ -121,11 +121,57 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
     id: 'netherlands',
     name: 'Netherlands',
     cities: [
-      { id: 'amsterdam', name: 'Amsterdam', country: 'Netherlands', placesToVisit: [], placesToEat: [] },
-      { id: 'rotterdam', name: 'Rotterdam', country: 'Netherlands', placesToVisit: [], placesToEat: [] },
-      { id: 'the-hague', name: 'The Hague', country: 'Netherlands', placesToVisit: [], placesToEat: [] },
-      { id: 'utrecht', name: 'Utrecht', country: 'Netherlands', placesToVisit: [], placesToEat: [] },
-      { id: 'eindhoven', name: 'Eindhoven', country: 'Netherlands', placesToVisit: [], placesToEat: [] },
+      { 
+        id: 'amsterdam', 
+        name: 'Amsterdam', 
+        country: 'Netherlands', 
+        placesToVisit: [
+          {
+            name: 'Rijksmuseum',
+            type: 'Art Museum',
+            price: '$$',
+            notes: 'Home to masterpieces by Rembrandt, Vermeer, and other Dutch masters.',
+            image: 'https://placehold.co/600x400.png',
+            dataAiHint: 'rijksmuseum building',
+          },
+          {
+            name: 'Anne Frank House',
+            type: 'Historical Museum',
+            price: '$$',
+            notes: 'The house where Anne Frank wrote her famous diary while in hiding. Book tickets months in advance.',
+            image: 'https://placehold.co/600x400.png',
+            dataAiHint: 'historic house',
+          },
+          {
+            name: 'Canal Cruise',
+            type: 'Tour',
+            price: '$$',
+            notes: 'Explore the city\'s iconic canals and historic architecture from the water.',
+            image: 'https://placehold.co/600x400.png',
+            dataAiHint: 'amsterdam canal',
+          },
+        ], 
+        placesToEat: [
+          {
+            name: 'The Pantry',
+            type: 'Traditional Dutch',
+            price: '$$',
+            rating: 4,
+            notes: 'Cozy restaurant serving classic Dutch dishes like Hutspot and Stamppot.',
+            image: 'https://placehold.co/600x400.png',
+            dataAiHint: 'dutch food',
+          },
+          {
+            name: 'Albert Cuyp Market',
+            type: 'Street Food',
+            price: '$',
+            rating: 5,
+            notes: 'Try a fresh, warm Stroopwafel from a street vendor in this bustling market.',
+            image: 'https://placehold.co/600x400.png',
+            dataAiHint: 'stroopwafel food',
+          },
+        ] 
+      },
     ],
   },
 ];
