@@ -1,4 +1,24 @@
 import type { Country, City, Place } from '@/types';
+import kizManas from '@/image/kizmanas.jpg';
+import gulbahar from '@/image/gulbahar.jpg';
+import konak from '@/image/konak.jpg';
+import kundur from '@/image/kundur.jpg';
+import renkliCafe from '@/image/renklicafe.jpeg';
+import trabzonKale from '@/image/trabzonkale.jpg';
+import meydan from '@/image/meydan.jpg';
+import iskender from '@/image/iskender.jpg';
+import uzun1 from '@/image/uzun1.jpeg';
+import uzun2 from '@/image/uzun2.png';
+import maras1 from '@/image/maras1.png';
+import maras2 from '@/image/maras2.jpg';
+import ayasofya from '@/image/ayasofya.jpg';
+import ayasofya1 from '@/image/ayasofya1.jpg';
+import sumela from '@/image/sumela.jpg';
+import sumela1 from '@/image/sumela2.jpg';
+import uzungol from '@/image/Uzungol.jpg';
+import uzungol1 from '@/image/Uzungol1.jpg';
+import pilav from '@/image/pılav.jpg';
+import pilav1 from '@/image/pılav1.jpg';
 const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '');
 
 const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' | 'placesToEat'> & { placesToVisit: (Omit<Place, 'id' | 'city'> & { city?: any })[], placesToEat: (Omit<Place, 'id' | 'city'> & { city?: any })[] })[] }[] = [
@@ -18,7 +38,7 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             notes: 'A historic square with the iconic Braunschweiger Löwe statue and surrounding historical buildings.',
             images: ['https://placehold.co/1200x800.png', 'https://placehold.co/1201x800.png', 'https://placehold.co/1202x800.png'],
             dataAiHints: ['historic square', 'braunschweig lion', 'castle square'],
-            mapLink: 'https://www.google.com/maps/search/?api=1&query=Burgplatz+Braunschweig',
+            mapLink: 'https://maps.app.goo.gl/F7fTYsvMr28C8RkR8',
           },
           {
             name: 'Herzog Anton Ulrich Museum',
@@ -55,34 +75,70 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
         country: 'Turkey',
         placesToVisit: [
           {
-            name: 'Sümela Monastery',
-            type: 'Historic Monastery',
-            price: '$$',
+            name: 'Trabzon Meydan ve İskenderpaşa Camii',
+            type: 'Tarihi Bölge',
+            price: 'Free',
+            notes: 'Trabzon meydanında gezi ve Tarihi camii ziyaretini mutlaka unutmayınız',
+            images: [meydan, iskender],
+            dataAiHints: ['Meydan', 'İskenderpaşa Camii', 'Tarihi bina'],
+            mapLink: 'https://maps.app.goo.gl/ZKvVh9AzYAkkiE3eA',
+          },
+          {
+            name: 'Uzun Sokak',
+            type: 'Tarihi Bölge',
+            price: 'Free',
+            notes: 'Trabzon şehrinin atar damarı olan bu sokakdan geçmeyi unutmayınız',
+            images: [uzun1,uzun2],
+            dataAiHints: ['Uzun Sokak'],
+            mapLink: 'https://maps.app.goo.gl/q9m16gesoiDuirUb6',
+          },
+          {
+            name: 'Maraş Caddesi',
+            type: 'Popüler lokasyon',
+            price: 'Free',
+            notes: 'Trabzon şehrinin atar damarı olan bu sokakdan geçmeyi unutmayınız',
+            images: [maras1,maras2],
+            dataAiHints: ['sumela monastery', 'cliff monastery', 'historic building'],
+            mapLink: 'https://maps.app.goo.gl/ty1xzaPZgZJpT7Hv5',
+          },
+          {
+            name: 'Ayasofya Camii',
+            type: 'Tarihi Bina',
+            price: '$',
             notes: 'A spectacular rock-hewn monastery perched dramatically on the narrow ledge of a steep cliff.',
-            images: ['https://placehold.co/1200x803.png', 'https://placehold.co/1201x803.png', 'https://placehold.co/1202x803.png'],
+            images: [ayasofya,ayasofya1],
+            dataAiHints: ['sumela monastery', 'cliff monastery', 'historic building'],
+            mapLink: 'https://maps.app.goo.gl/mRV8njtffVcJMCCv7',
+          },
+          {
+            name: 'Sümela Manastırı',
+            type: 'Tarihi Bina',
+            price: '$',
+            notes: 'A spectacular rock-hewn monastery perched dramatically on the narrow ledge of a steep cliff.',
+            images: [sumela,sumela1],
             dataAiHints: ['sumela monastery', 'cliff monastery', 'historic building'],
             mapLink: 'https://www.google.com/maps/search/?api=1&query=Sümela+Monastery',
           },
           {
             name: 'Uzungöl',
-            type: 'Natural Lake',
+            type: 'Doğal Güzellik',
             price: 'Free',
             notes: 'A beautiful lake surrounded by mountains, offering stunning views and outdoor activities.',
-            images: ['https://placehold.co/1200x804.png', 'https://placehold.co/1201x804.png', 'https://placehold.co/1202x804.png'],
-            dataAiHints: ['uzungol lake', 'mountain landscape', 'serene nature'],
-            mapLink: 'https://www.google.com/maps/search/?api=1&query=Uzungöl',
+            images: [uzungol,uzungol1],
+            dataAiHints: ['Uzungöl'],
+            mapLink: 'https://maps.app.goo.gl/FcUyC5HyCmfHBk7A6',
           },
         ],
         placesToEat: [
           {
-            name: 'Cemilusta Akçaabat Köftecisi',
+            name: 'Tarihi Kalkanoğlu Pilavcısı',
             type: 'Local Cuisine',
             price: '$$',
             rating: 5,
             notes: 'Famous for its delicious Akçaabat meatballs, a regional specialty.',
-            images: ['https://placehold.co/1200x805.png', 'https://placehold.co/1201x805.png', 'https://placehold.co/1202x805.png'],
+            images: [pilav,pilav1],
             dataAiHints: ['turkish meatballs', 'local cuisine', 'restaurant food'],
-            mapLink: 'https://www.google.com/maps/search/?api=1&query=Cemilusta+Akçaabat+Köftecisi',
+            mapLink: 'https://maps.app.goo.gl/bVJFWVc42tMa8ibW7',
           },
         ],
       },
