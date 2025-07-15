@@ -1,10 +1,4 @@
 import type { Country, City, Place } from '@/types';
-import kizManas from '@/image/kizmanas.jpg';
-import gulbahar from '@/image/gulbahar.jpg';
-import konak from '@/image/konak.jpg';
-import kundur from '@/image/kundur.jpg';
-import renkliCafe from '@/image/renklicafe.jpeg';
-import trabzonKale from '@/image/trabzonkale.jpg';
 const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '');
 
 const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' | 'placesToEat'> & { placesToVisit: (Omit<Place, 'id' | 'city'> & { city?: any })[], placesToEat: (Omit<Place, 'id' | 'city'> & { city?: any })[] })[] }[] = [
@@ -22,20 +16,18 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             type: 'Historic Square',
             price: 'Free',
             notes: 'A historic square with the iconic Braunschweiger Löwe statue and surrounding historical buildings.',
-            images: [kizManas,kizManas,kizManas],
+            images: ['https://placehold.co/1200x800.png', 'https://placehold.co/1201x800.png', 'https://placehold.co/1202x800.png'],
             dataAiHints: ['historic square', 'braunschweig lion', 'castle square'],
+            mapLink: 'https://www.google.com/maps/search/?api=1&query=Burgplatz+Braunschweig',
           },
           {
             name: 'Herzog Anton Ulrich Museum',
             type: 'Art Museum',
             price: '$$',
             notes: 'One of Germany\'s oldest museums, housing a significant collection of European art.',
-            images: [
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-            ],
+            images: ['https://placehold.co/1200x801.png', 'https://placehold.co/1201x801.png', 'https://placehold.co/1202x801.png'],
             dataAiHints: ['art museum', 'european art', 'gallery interior'],
+            mapLink: 'https://www.google.com/maps/search/?api=1&query=Herzog+Anton+Ulrich+Museum',
           },
         ],
         placesToEat: [
@@ -45,12 +37,9 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             price: '$$',
             rating: 4,
             notes: 'Traditional German pub food in a historic, cozy setting.',
-            images: [
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-            ],
+            images: ['https://placehold.co/1200x802.png', 'https://placehold.co/1201x802.png', 'https://placehold.co/1202x802.png'],
             dataAiHints: ['german food', 'cozy restaurant', 'pub interior'],
+            mapLink: 'https://www.google.com/maps/search/?api=1&query=Mutter-Habenicht+Braunschweig',
           },
         ],
       },
@@ -70,24 +59,18 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             type: 'Historic Monastery',
             price: '$$',
             notes: 'A spectacular rock-hewn monastery perched dramatically on the narrow ledge of a steep cliff.',
-            images: [
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-            ],
+            images: ['https://placehold.co/1200x803.png', 'https://placehold.co/1201x803.png', 'https://placehold.co/1202x803.png'],
             dataAiHints: ['sumela monastery', 'cliff monastery', 'historic building'],
+            mapLink: 'https://www.google.com/maps/search/?api=1&query=Sümela+Monastery',
           },
           {
             name: 'Uzungöl',
             type: 'Natural Lake',
             price: 'Free',
             notes: 'A beautiful lake surrounded by mountains, offering stunning views and outdoor activities.',
-            images: [
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-            ],
+            images: ['https://placehold.co/1200x804.png', 'https://placehold.co/1201x804.png', 'https://placehold.co/1202x804.png'],
             dataAiHints: ['uzungol lake', 'mountain landscape', 'serene nature'],
+            mapLink: 'https://www.google.com/maps/search/?api=1&query=Uzungöl',
           },
         ],
         placesToEat: [
@@ -97,12 +80,9 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             price: '$$',
             rating: 5,
             notes: 'Famous for its delicious Akçaabat meatballs, a regional specialty.',
-            images: [
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-            ],
+            images: ['https://placehold.co/1200x805.png', 'https://placehold.co/1201x805.png', 'https://placehold.co/1202x805.png'],
             dataAiHints: ['turkish meatballs', 'local cuisine', 'restaurant food'],
+            mapLink: 'https://www.google.com/maps/search/?api=1&query=Cemilusta+Akçaabat+Köftecisi',
           },
         ],
       },
@@ -122,36 +102,27 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             type: 'Art Museum',
             price: '$$',
             notes: 'Home to masterpieces by Rembrandt, Vermeer, and other Dutch masters.',
-            images: [
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-            ],
+            images: ['https://placehold.co/1200x806.png', 'https://placehold.co/1201x806.png', 'https://placehold.co/1202x806.png'],
             dataAiHints: ['rijksmuseum exterior', 'art gallery', 'dutch masters'],
+            mapLink: 'https://www.google.com/maps/search/?api=1&query=Rijksmuseum',
           },
           {
             name: 'Anne Frank House',
             type: 'Historical Museum',
             price: '$$',
             notes: 'The house where Anne Frank wrote her famous diary while in hiding. Book tickets months in advance.',
-            images: [
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-            ],
+            images: ['https://placehold.co/1200x807.png', 'https://placehold.co/1201x807.png', 'https://placehold.co/1202x807.png'],
             dataAiHints: ['anne frank', 'historic house', 'amsterdam canal'],
+            mapLink: 'https://www.google.com/maps/search/?api=1&query=Anne+Frank+House',
           },
           {
             name: 'Canal Cruise',
             type: 'Tour',
             price: '$$',
             notes: "Explore the city's iconic canals and historic architecture from the water.",
-            images: [
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-            ],
+            images: ['https://placehold.co/1200x808.png', 'https://placehold.co/1201x808.png', 'https://placehold.co/1202x808.png'],
             dataAiHints: ['amsterdam canal', 'boat tour', 'city architecture'],
+            mapLink: 'https://www.google.com/maps/search/?api=1&query=Amsterdam+Canal+Cruise',
           },
         ], 
         placesToEat: [
@@ -161,12 +132,9 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             price: '$$',
             rating: 4,
             notes: 'Cozy restaurant serving classic Dutch dishes like Hutspot and Stamppot.',
-            images: [
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-            ],
+            images: ['https://placehold.co/1200x809.png', 'https://placehold.co/1201x809.png', 'https://placehold.co/1202x809.png'],
             dataAiHints: ['dutch food', 'cozy restaurant', 'traditional dish'],
+            mapLink: 'https://www.google.com/maps/search/?api=1&query=The+Pantry+Amsterdam',
           },
           {
             name: 'Albert Cuyp Market',
@@ -174,12 +142,9 @@ const rawData: Omit<Country, 'cities'> & { cities: (Omit<City, 'placesToVisit' |
             price: '$',
             rating: 5,
             notes: 'Try a fresh, warm Stroopwafel from a street vendor in this bustling market.',
-            images: [
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-              'https://placehold.co/1200x800.png',
-            ],
+            images: ['https://placehold.co/1200x810.png', 'https://placehold.co/1201x810.png', 'https://placehold.co/1202x810.png'],
             dataAiHints: ['stroopwafel food', 'street market', 'amsterdam food'],
+            mapLink: 'https://www.google.com/maps/search/?api=1&query=Albert+Cuyp+Market',
           },
         ] 
       },

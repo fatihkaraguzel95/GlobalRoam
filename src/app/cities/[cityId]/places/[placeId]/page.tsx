@@ -8,7 +8,7 @@ import { getPlaceById } from '@/data/travel-data';
 import { PageHeader } from '@/components/page-header';
 import { Badge } from '@/components/ui/badge';
 import { StarRating } from '@/components/star-rating';
-import { DollarSign, ArrowLeft } from 'lucide-react';
+import { DollarSign, ArrowLeft, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -94,6 +94,14 @@ export default function PlaceDetailsPage() {
             <CardContent className="p-6 space-y-4">
               {place.notes && (
                 <p className="text-lg text-muted-foreground">{place.notes}</p>
+              )}
+               {place.mapLink && (
+                <Button asChild variant="outline" className="w-full">
+                  <a href={place.mapLink} target="_blank" rel="noopener noreferrer">
+                    <MapPin className="mr-2 h-4 w-4" />
+                    View on Map
+                  </a>
+                </Button>
               )}
               <div className="flex justify-between items-center pt-4">
                 <PriceDisplay />

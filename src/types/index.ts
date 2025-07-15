@@ -7,6 +7,7 @@ export interface Place {
   notes?: string;
   images: string[];
   dataAiHints: string[];
+  mapLink?: string;
   city: {
     id: string;
     name: string;
